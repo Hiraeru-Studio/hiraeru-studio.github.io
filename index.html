@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiraeru Studio</title>
+<meta name="description" content="Hiraeru Studio: estúdio independente de jogos. Conheça o Countdown to Ruin, jogo de cartas roguelike para Android.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:title" content="Hiraeru Studio">
+<meta property="og:description" content="Estúdio independente de jogos. Countdown to Ruin, jogo de cartas roguelike para Android.">
+<meta property="og:image" content="https://hiraeru-studio.github.io/assets/ctr-feature-en.webp">
+<style>
+:root{--bg:#0b0b0b;--panel:#141414;--panel-2:#1b1b1b;--line:#2a2a2a;--text:#ececec;--muted:#a3a3a3;--red:#c0262d;--radius:14px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;font-size:17px}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(11,11,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+header.top .brand img{height:34px;width:auto}
+nav{display:flex;align-items:center;gap:22px;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.langs{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px}
+.langs button{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.hero{text-align:center;padding:88px 0 72px}
+.hero img{width:min(460px,78vw);margin:0 auto}
+.cut{width:84px;height:3px;background:var(--red);margin:28px auto 22px;transform:skewX(-30deg)}
+.hero p{color:var(--muted);font-size:19px;margin:0}
+section{padding:56px 0}
+.eyebrow{color:var(--red);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin:0 0 10px}
+h2{font-size:30px;line-height:1.2;margin:0 0 24px;font-weight:700}
+.feature{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.feature-art{aspect-ratio:1024/500;width:100%;object-fit:cover}
+.feature-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;padding:36px}
+.game-title{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.game-title img{width:72px;height:72px;border-radius:16px}
+.game-title h3{margin:0;font-size:26px;line-height:1.2}
+.meta{color:var(--muted);font-size:14px;margin:2px 0 0}
+.feature-body p.lead{margin:0 0 16px;font-size:18px}
+p.desc{margin:0 0 14px;color:#d6d6d6}
+p.desc.closing{margin-bottom:24px;font-style:italic;color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn.soon{background:var(--panel-2);color:var(--muted);cursor:default}
+.btn:not(.soon):hover{border-color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:start}
+.shots img{border-radius:10px;border:1px solid var(--line);aspect-ratio:9/16;object-fit:cover}
+.catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.card img.art{aspect-ratio:1024/500;object-fit:cover}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{margin:0;font-size:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.card .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:14px;font-size:14px;padding-top:6px}
+.card .links a{color:var(--muted)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.about p{margin:0 0 14px;color:#d6d6d6}
+.contact{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.contact a.mail{font-size:20px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--red)}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--muted)}
+@media (max-width:860px){
+ nav a{display:none}
+ .feature-body,.about{grid-template-columns:1fr;gap:28px;padding:24px}
+ .about{padding:0}
+ .hero{padding:64px 0 48px}
+ h2{font-size:26px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Hiraeru Studio"><img src="assets/hiraeru-logo.webp" alt="Hiraeru Studio"></a>
+  <nav>
+   <a href="#games" data-i18n="nav_games">Jogos</a>
+   <a href="#about" data-i18n="nav_about">Sobre</a>
+   <a href="#contact" data-i18n="nav_contact">Contato</a>
+   <div class="langs" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="es" aria-pressed="false">ES</button>
+   </div>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+ <div class="hero wrap">
+  <h1 style="margin:0"><img src="assets/hiraeru-logo.webp" alt="Hiraeru Studio" width="1170" height="433"></h1>
+  <div class="cut" aria-hidden="true"></div>
+  <p data-i18n="tagline">Estúdio independente de jogos.</p>
+ </div>
+
+ <section id="featured">
+  <div class="wrap">
+   <p class="eyebrow" data-i18n="featured_eyebrow">Em destaque</p>
+   <article class="feature">
+    <img class="feature-art" data-img="feature" src="assets/ctr-feature-pt.webp" alt="Countdown to Ruin" width="1024" height="500">
+    <div class="feature-body">
+     <div>
+      <div class="game-title">
+       <img src="assets/ctr-icon.webp" alt="" width="72" height="72">
+       <div>
+        <h3>Countdown to Ruin</h3>
+        <p class="meta" data-i18n="ctr_meta">Jogo de cartas roguelike · Android</p>
+       </div>
+      </div>
+      <p class="lead" data-i18n="ctr_short">Jogo de cartas roguelike: monte seu baralho e resista até a Calamidade chegar.</p>
+      <p class="desc" data-i18n="ctr_d1">A Calamidade se aproxima, e o seu tempo está acabando. Assuma o papel de um herói, aceite missões, enfrente inimigos e se prepare para enfrentá-la.</p>
+      <p class="desc" data-i18n="ctr_d2">Cada luta, uma estratégia diferente: avalie a intenção dos inimigos e persevere. Cada vitória te torna mais forte e mais preparado para sobreviver à Calamidade.</p>
+      <p class="desc closing" data-i18n="ctr_d3">A Calamidade o aguarda...</p>
+      <div class="actions">
+       <span class="btn soon" data-i18n="play_soon">Em breve no Google Play</span>
+       <a class="btn" href="https://hiraeru-studio.github.io/countdown_to_ruin_policies/" data-i18n="privacy_terms">Política e termos</a>
+      </div>
+     </div>
+     <div class="shots">
+      <img data-img="shot1" src="assets/ctr-shot-pt-1.webp" alt="" width="540" height="960" loading="lazy">
+      <img data-img="shot2" src="assets/ctr-shot-pt-2.webp" alt="" width="540" height="960" loading="lazy">
+      <img data-img="shot3" src="assets/ctr-shot-pt-3.webp" alt="" width="540" height="960" loading="lazy">
+     </div>
+    </div>
+   </article>
+  </div>
+ </section>
+
+ <section id="games">
+  <div class="wrap">
+   <p class="eyebrow" data-i18n="catalog_eyebrow">Catálogo</p>
+   <h2 data-i18n="catalog_title">Nossos jogos</h2>
+   <div class="catalog">
+    <article class="card">
+     <img class="art" data-img="feature" src="assets/ctr-feature-pt.webp" alt="Countdown to Ruin" width="1024" height="500" loading="lazy">
+     <div class="body">
+      <h3>Countdown to Ruin</h3>
+      <div class="tags">
+       <span class="tag" data-i18n="tag_genre">Cartas roguelike</span>
+       <span class="tag">Android</span>
+       <span class="tag" data-i18n="tag_noads">Sem anúncios</span>
+       <span class="tag" data-i18n="tag_langs">PT · EN · ES</span>
+      </div>
+      <p style="margin:0;color:#d6d6d6" data-i18n="ctr_card">Escolha um herói, aceite missões no mural da cidade e vença as estações antes da Ruína.</p>
+      <div class="links">
+       <span data-i18n="play_soon">Em breve no Google Play</span>
+       <a href="https://hiraeru-studio.github.io/countdown_to_ruin_policies/#privacy" data-i18n="privacy">Privacidade</a>
+       <a href="https://hiraeru-studio.github.io/countdown_to_ruin_policies/#terms" data-i18n="terms">Termos</a>
+       <a href="mailto:hiraerustudio@gmail.com?subject=Countdown%20to%20Ruin" data-i18n="support">Suporte</a>
+      </div>
+     </div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section id="about">
+  <div class="wrap about">
+   <div>
+    <p class="eyebrow" data-i18n="about_eyebrow">Sobre</p>
+    <h2 data-i18n="about_title">Jogos pensados para durar na mão de quem joga</h2>
+   </div>
+   <div>
+    <p data-i18n="about_p1">O Hiraeru Studio é um estúdio independente de jogos para celular. Fazemos jogos completos, que você compra uma vez e joga sem anúncios.</p>
+    <p data-i18n="about_p2">Nosso primeiro título é o Countdown to Ruin, um jogo de cartas roguelike sobre montar o baralho certo antes que o tempo acabe.</p>
+   </div>
+  </div>
+ </section>
+
+ <section id="contact">
+  <div class="wrap">
+   <div class="contact">
+    <p class="eyebrow" data-i18n="contact_eyebrow">Contato</p>
+    <p style="margin:0 0 14px;color:#d6d6d6" data-i18n="contact_text">Dúvidas, suporte aos jogos ou parcerias: escreva para</p>
+    <a class="mail" href="mailto:hiraerustudio@gmail.com">hiraerustudio@gmail.com</a>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© 2026 Hiraeru Studio. <span data-i18n="legal">Hiraeru Studio é uma marca da LAZY INVEST TECNOLOGIA LTDA, CNPJ 63.332.949/0001-09.</span></span>
+  <a href="https://hiraeru-studio.github.io/countdown_to_ruin_policies/" data-i18n="privacy_terms">Política e termos</a>
+ </div>
+</footer>
+
+<script>
+const T = {
+ pt: {
+  html: "pt-BR",
+  nav_games: "Jogos", nav_about: "Sobre", nav_contact: "Contato",
+  tagline: "Estúdio independente de jogos.",
+  featured_eyebrow: "Em destaque",
+  ctr_meta: "Jogo de cartas roguelike · Android",
+  ctr_short: "Jogo de cartas roguelike: monte seu baralho e resista até a Calamidade chegar.",
+  ctr_d1: "A Calamidade se aproxima, e o seu tempo está acabando. Assuma o papel de um herói, aceite missões, enfrente inimigos e se prepare para enfrentá-la.",
+  ctr_d2: "Cada luta, uma estratégia diferente: avalie a intenção dos inimigos e persevere. Cada vitória te torna mais forte e mais preparado para sobreviver à Calamidade.",
+  ctr_d3: "A Calamidade o aguarda...",
+  play_soon: "Em breve no Google Play",
+  privacy_terms: "Política e termos", privacy: "Privacidade", terms: "Termos", support: "Suporte",
+  catalog_eyebrow: "Catálogo", catalog_title: "Nossos jogos",
+  tag_genre: "Cartas roguelike", tag_noads: "Sem anúncios", tag_langs: "PT · EN · ES",
+  ctr_card: "Escolha um herói, aceite missões no mural da cidade e vença as estações antes da Ruína.",
+  about_eyebrow: "Sobre", about_title: "Jogos pensados para durar na mão de quem joga",
+  about_p1: "O Hiraeru Studio é um estúdio independente de jogos para celular. Fazemos jogos completos, que você compra uma vez e joga sem anúncios.",
+  about_p2: "Nosso primeiro título é o Countdown to Ruin, um jogo de cartas roguelike sobre montar o baralho certo antes que o tempo acabe.",
+  contact_eyebrow: "Contato", contact_text: "Dúvidas, suporte aos jogos ou parcerias: escreva para",
+  legal: "Hiraeru Studio é uma marca da LAZY INVEST TECNOLOGIA LTDA, CNPJ 63.332.949/0001-09."
+ },
+ en: {
+  html: "en",
+  nav_games: "Games", nav_about: "About", nav_contact: "Contact",
+  tagline: "An independent game studio.",
+  featured_eyebrow: "Featured",
+  ctr_meta: "Roguelike deckbuilder · Android",
+  ctr_short: "Roguelike deckbuilder: build your deck and hold out until the Calamity arrives.",
+  ctr_d1: "The Calamity draws near, and your time is running out. Step into the role of a hero, take on quests, battle your enemies and get ready to face it.",
+  ctr_d2: "Every fight calls for a different strategy: read your enemies' intents and hold on. Every victory makes you stronger and better prepared to survive the Calamity.",
+  ctr_d3: "The Calamity awaits...",
+  play_soon: "Coming soon to Google Play",
+  privacy_terms: "Privacy and terms", privacy: "Privacy", terms: "Terms", support: "Support",
+  catalog_eyebrow: "Catalog", catalog_title: "Our games",
+  tag_genre: "Roguelike deckbuilder", tag_noads: "No ads", tag_langs: "EN · PT · ES",
+  ctr_card: "Pick a hero, take quests from the Quest Board and outlast the seasons before the Ruin.",
+  about_eyebrow: "About", about_title: "Games made to stay in your hands",
+  about_p1: "Hiraeru Studio is an independent mobile game studio. We make complete games: buy once, play with no ads.",
+  about_p2: "Our first title is Countdown to Ruin, a roguelike deckbuilder about building the right deck before time runs out.",
+  contact_eyebrow: "Contact", contact_text: "Questions, game support or partnerships: write to",
+  legal: "Hiraeru Studio is a brand of LAZY INVEST TECNOLOGIA LTDA, CNPJ 63.332.949/0001-09 (Brazil)."
+ },
+ es: {
+  html: "es-419",
+  nav_games: "Juegos", nav_about: "Nosotros", nav_contact: "Contacto",
+  tagline: "Estudio independiente de juegos.",
+  featured_eyebrow: "Destacado",
+  ctr_meta: "Juego de cartas roguelike · Android",
+  ctr_short: "Juego de cartas roguelike: arma tu mazo y resiste hasta que llegue la Calamidad.",
+  ctr_d1: "La Calamidad se acerca y tu tiempo se agota. Asume el papel de un héroe, acepta misiones, enfrenta a tus enemigos y prepárate para hacerle frente.",
+  ctr_d2: "Cada combate, una estrategia distinta: lee la intención de los enemigos y resiste. Cada victoria te hace más fuerte y te prepara para sobrevivir a la Calamidad.",
+  ctr_d3: "La Calamidad te espera...",
+  play_soon: "Próximamente en Google Play",
+  privacy_terms: "Privacidad y términos", privacy: "Privacidad", terms: "Términos", support: "Soporte",
+  catalog_eyebrow: "Catálogo", catalog_title: "Nuestros juegos",
+  tag_genre: "Cartas roguelike", tag_noads: "Sin anuncios", tag_langs: "ES · EN · PT",
+  ctr_card: "Elige un héroe, acepta misiones en el Tablón de la ciudad y resiste las estaciones antes de la Ruina.",
+  about_eyebrow: "Nosotros", about_title: "Juegos hechos para quedarse en tus manos",
+  about_p1: "Hiraeru Studio es un estudio independiente de juegos para celular. Hacemos juegos completos: los compras una vez y juegas sin anuncios.",
+  about_p2: "Nuestro primer título es Countdown to Ruin, un juego de cartas roguelike sobre armar el mazo justo antes de que se acabe el tiempo.",
+  contact_eyebrow: "Contacto", contact_text: "Dudas, soporte de los juegos o alianzas: escríbenos a",
+  legal: "Hiraeru Studio es una marca de LAZY INVEST TECNOLOGIA LTDA, CNPJ 63.332.949/0001-09 (Brasil)."
+ }
+};
+const IMG = { feature: l => `assets/ctr-feature-${l}.webp`, shot1: l => `assets/ctr-shot-${l}-1.webp`, shot2: l => `assets/ctr-shot-${l}-2.webp`, shot3: l => `assets/ctr-shot-${l}-3.webp` };
+function setLang(l) {
+ const t = T[l];
+ document.documentElement.lang = t.html;
+ document.querySelectorAll("[data-i18n]").forEach(el => { const v = t[el.dataset.i18n]; if (v) el.textContent = v; });
+ document.querySelectorAll("[data-img]").forEach(el => { el.src = IMG[el.dataset.img](l); });
+ document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+ history.replaceState(null, "", `?lang=${l}${location.hash}`);
+}
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+const asked = new URLSearchParams(location.search).get("lang");
+const nav = (navigator.language || "en").slice(0, 2);
+setLang(T[asked] ? asked : (T[nav] ? nav : "en"));
+</script>
+</body>
+</html>
