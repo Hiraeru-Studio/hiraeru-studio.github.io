@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="YQcYDP-X1MNvCs2fad2OJG3F7O1dNOwA7vBSrRxMM4A" />
 <title>Hiraeru Studio</title>
-<meta name="description" content="Hiraeru Studio: estúdio independente de jogos. Conheça o Countdown to Ruin, jogo de cartas roguelike para Android.">
+<meta name="description" content="Hiraeru Studio: estúdio independente de jogos. Conheça o Countdown to Ruin, jogo de cartas roguelike para Android e iPhone.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta property="og:title" content="Hiraeru Studio">
-<meta property="og:description" content="Estúdio independente de jogos. Countdown to Ruin, jogo de cartas roguelike para Android.">
+<meta property="og:description" content="Estúdio independente de jogos. Countdown to Ruin, jogo de cartas roguelike para Android e iPhone.">
 <meta property="og:image" content="https://hiraeru-studio.github.io/assets/ctr-feature-en.webp">
 <style>
 :root{--bg:#0b0b0b;--panel:#141414;--panel-2:#1b1b1b;--line:#2a2a2a;--text:#ececec;--muted:#a3a3a3;--red:#c0262d;--radius:14px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -49,6 +49,15 @@ p.desc.closing{margin-bottom:24px;font-style:italic;color:var(--text)}
 .btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
 .btn.soon{background:var(--panel-2);color:var(--muted);cursor:default}
 .btn:not(.soon):hover{border-color:var(--muted)}
+.stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px;max-width:440px}
+.store{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:12px;background:#000;border:1px solid #6b6b6b;color:#fff;text-decoration:none;min-height:60px}
+.store:hover{border-color:#fff}
+.store:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.store svg{width:28px;height:30px;flex:none}
+.store span{display:block;line-height:1.15}
+.store .small{font-size:12px;color:#d6d6d6;margin-bottom:2px}
+.store .name{font-size:18px;font-weight:600;white-space:nowrap}
+@media (max-width:420px){.stores{grid-template-columns:1fr}}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:start}
 .shots img{border-radius:10px;border:1px solid var(--line);aspect-ratio:9/16;object-fit:cover}
 .catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
@@ -111,15 +120,24 @@ footer a{color:var(--muted)}
        <img src="assets/ctr-icon.webp" alt="" width="72" height="72">
        <div>
         <h3>Countdown to Ruin</h3>
-        <p class="meta" data-i18n="ctr_meta">Jogo de cartas roguelike · Android</p>
+        <p class="meta" data-i18n="ctr_meta">Jogo de cartas roguelike · Android e iPhone</p>
        </div>
       </div>
       <p class="lead" data-i18n="ctr_short">Jogo de cartas roguelike: monte seu baralho e resista até a Calamidade chegar.</p>
       <p class="desc" data-i18n="ctr_d1">A Calamidade se aproxima, e o seu tempo está acabando. Assuma o papel de um herói, aceite missões, enfrente inimigos e se prepare para enfrentá-la.</p>
       <p class="desc" data-i18n="ctr_d2">Cada luta, uma estratégia diferente: avalie a intenção dos inimigos e persevere. Cada vitória te torna mais forte e mais preparado para sobreviver à Calamidade.</p>
       <p class="desc closing" data-i18n="ctr_d3">A Calamidade o aguarda...</p>
+      <div class="stores">
+       <a class="store" href="https://play.google.com/store/apps/details?id=com.countdowntoruin.game" target="_blank" rel="noopener">
+        <svg viewBox="9 6 25 28" aria-hidden="true"><path fill="#EA4335" d="M20.717 19.424 10.071 30.724a2.875 2.875 0 0 0 4.231 1.732l.034-.02 11.983-6.915z"/><path fill="#FBBC04" d="m31.488 17.499-.01-.007-5.173-2.998-5.828 5.186 5.848 5.848 5.146-2.97a2.88 2.88 0 0 0 .017-5.059"/><path fill="#4285F4" d="M10.071 9.277a2.8 2.8 0 0 0-.098.74v19.969c0 .256.034.503.099.738l11.011-11.011z"/><path fill="#34A853" d="m20.795 20.001 5.51-5.51-11.97-6.94a2.88 2.88 0 0 0-4.265 1.72z"/></svg>
+        <span><span class="small" data-i18n="play_small">Disponível no</span><span class="name">Google Play</span></span>
+       </a>
+       <a class="store" href="https://apps.apple.com/app/id6851371410" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+        <span><span class="small" data-i18n="apple_small">Baixar na</span><span class="name">App Store</span></span>
+       </a>
+      </div>
       <div class="actions">
-       <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.countdowntoruin.game" target="_blank" rel="noopener" data-i18n="play_get">Disponível no Google Play</a>
        <a class="btn" href="https://hiraeru-studio.github.io/countdown_to_ruin_policies/" data-i18n="privacy_terms">Política e termos</a>
       </div>
      </div>
@@ -145,12 +163,14 @@ footer a{color:var(--muted)}
       <div class="tags">
        <span class="tag" data-i18n="tag_genre">Cartas roguelike</span>
        <span class="tag">Android</span>
+       <span class="tag">iPhone</span>
        <span class="tag" data-i18n="tag_noads">Sem anúncios</span>
        <span class="tag" data-i18n="tag_langs">PT · EN · ES</span>
       </div>
       <p style="margin:0;color:#d6d6d6" data-i18n="ctr_card">Escolha um herói, aceite missões no mural da cidade e vença as estações antes da Ruína.</p>
       <div class="links">
        <a href="https://play.google.com/store/apps/details?id=com.countdowntoruin.game" target="_blank" rel="noopener" data-i18n="play_link">Google Play</a>
+       <a href="https://apps.apple.com/app/id6851371410" target="_blank" rel="noopener">App Store</a>
        <a href="https://hiraeru-studio.github.io/countdown_to_ruin_policies/#privacy" data-i18n="privacy">Privacidade</a>
        <a href="https://hiraeru-studio.github.io/countdown_to_ruin_policies/#terms" data-i18n="terms">Termos</a>
        <a href="mailto:hiraerustudio@gmail.com?subject=Countdown%20to%20Ruin" data-i18n="support">Suporte</a>
@@ -198,12 +218,12 @@ const T = {
   nav_games: "Jogos", nav_about: "Sobre", nav_contact: "Contato",
   tagline: "Estúdio independente de jogos.",
   featured_eyebrow: "Em destaque",
-  ctr_meta: "Jogo de cartas roguelike · Android",
+  ctr_meta: "Jogo de cartas roguelike · Android e iPhone",
   ctr_short: "Jogo de cartas roguelike: monte seu baralho e resista até a Calamidade chegar.",
   ctr_d1: "A Calamidade se aproxima, e o seu tempo está acabando. Assuma o papel de um herói, aceite missões, enfrente inimigos e se prepare para enfrentá-la.",
   ctr_d2: "Cada luta, uma estratégia diferente: avalie a intenção dos inimigos e persevere. Cada vitória te torna mais forte e mais preparado para sobreviver à Calamidade.",
   ctr_d3: "A Calamidade o aguarda...",
-  play_get: "Disponível no Google Play",
+  play_small: "Disponível no", apple_small: "Baixar na",
   play_link: "Google Play",
   privacy_terms: "Política e termos", privacy: "Privacidade", terms: "Termos", support: "Suporte",
   catalog_eyebrow: "Catálogo", catalog_title: "Nossos jogos",
@@ -219,12 +239,12 @@ const T = {
   nav_games: "Games", nav_about: "About", nav_contact: "Contact",
   tagline: "An independent game studio.",
   featured_eyebrow: "Featured",
-  ctr_meta: "Roguelike deckbuilder · Android",
+  ctr_meta: "Roguelike deckbuilder · Android and iPhone",
   ctr_short: "Roguelike deckbuilder: build your deck and hold out until the Calamity arrives.",
   ctr_d1: "The Calamity draws near, and your time is running out. Step into the role of a hero, take on quests, battle your enemies and get ready to face it.",
   ctr_d2: "Every fight calls for a different strategy: read your enemies' intents and hold on. Every victory makes you stronger and better prepared to survive the Calamity.",
   ctr_d3: "The Calamity awaits...",
-  play_get: "Get it on Google Play",
+  play_small: "Get it on", apple_small: "Download on the",
   play_link: "Google Play",
   privacy_terms: "Privacy and terms", privacy: "Privacy", terms: "Terms", support: "Support",
   catalog_eyebrow: "Catalog", catalog_title: "Our games",
@@ -240,12 +260,12 @@ const T = {
   nav_games: "Juegos", nav_about: "Nosotros", nav_contact: "Contacto",
   tagline: "Estudio independiente de juegos.",
   featured_eyebrow: "Destacado",
-  ctr_meta: "Juego de cartas roguelike · Android",
+  ctr_meta: "Juego de cartas roguelike · Android y iPhone",
   ctr_short: "Juego de cartas roguelike: arma tu mazo y resiste hasta que llegue la Calamidad.",
   ctr_d1: "La Calamidad se acerca y tu tiempo se agota. Asume el papel de un héroe, acepta misiones, enfrenta a tus enemigos y prepárate para hacerle frente.",
   ctr_d2: "Cada combate, una estrategia distinta: lee la intención de los enemigos y resiste. Cada victoria te hace más fuerte y te prepara para sobrevivir a la Calamidad.",
   ctr_d3: "La Calamidad te espera...",
-  play_get: "Disponible en Google Play",
+  play_small: "Disponible en", apple_small: "Descárgalo en el",
   play_link: "Google Play",
   privacy_terms: "Privacidad y términos", privacy: "Privacidad", terms: "Términos", support: "Soporte",
   catalog_eyebrow: "Catálogo", catalog_title: "Nuestros juegos",
